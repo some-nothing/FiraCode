@@ -42,7 +42,18 @@ Target: Apple Silicon macOS, static TTF, no network access during the build.
 
 ## Not byte-identical to the official 6.2 release
 
-The official release was built in Dec 2021 with fontmake 2.4 / gftools 0.7.4. This build uses fontmake 3.12 / ufo2ft 3.11 / fontTools 4.69.
-The binaries are therefore expected to differ in table layout, subroutinisation and hinting bytes. The official 6.2 binaries were not available
-when this tree was prepared, so no glyph-by-glyph comparison was done. What `script/verify_fonts.py` checks: version string `Version 6.002`,
-at least 2000 glyphs (this build: 2030), a `calt` feature, `post.isFixedPitch`, and ttfautohint instructions. Compare visually before rolling out.
+The official release was built in Dec 2021 with fontmake 2.4 / gftools 0.7.4. This build uses fontmake 3.12 / ufo2ft 3.11 / glyphsLib 6.17 / fontTools 4.69.
+
+Compared on 2026-12-15 against the 6 TTFs in the npm package `firacode@6.2.0` (upstream's `distr/`; the GitHub release zip was not fetched, and the npm package is assumed to carry the same files).
+Same in all 6 weights: glyph count (2030), unitsPerEm (1950), version string `Version 6.002`, `isFixedPitch`, ascender/descender, weight class, the full set of GSUB and GPOS feature tags, and the code points covered (1586).
+Differences:
+
+| What | Official | This build | Impact |
+|---|---|---|---|
+| Outlines | | cubic-to-quadratic conversion differs | per-glyph area differs by at most 0.17 % (largest in Medium); 12-33 glyphs per weight differ by more than 1 unit² |
+| Glyph names | 77 use long names (`strokeshortoverlay`, `Yotgreek`, ...) | same glyphs are `uni0335`, `uni037F`, ... | cosmetic; the code points map to the same shapes (`--no-production-names` makes it worse: ~1,070 names differ) |
+| Advance width of U+0335, U+0336, `uni0326.case` | 1200 | 0 | glyphsLib now zeroes the width of Nonspacing marks (as Glyphs.app does). These are combining stroke/comma overlays; every other glyph has the same advance |
+| `DSIG` table | dummy DSIG | absent | none (obsolete table; `gftools fix-dsig` removed) |
+| Hinting bytes, table layout | | | not compared |
+
+Compare visually before rolling out. `script/verify_fonts.py` checks: version string, at least 2000 glyphs (this build: 2030), a `calt` feature, `post.isFixedPitch`, and ttfautohint instructions.

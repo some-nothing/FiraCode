@@ -44,7 +44,7 @@ python3 security/fetch_dep_sources.py   # 選用：抓 15 個套件的 sdist 原
 
 ## 已知限制
 
-* 輸出**不是**與官方 6.2 release 逐位元相同：官方用 fontmake 2.4 / gftools 0.7.4（2021），這裡是 fontmake 3.12 / fontTools 4.69。上線前請目視比對。
+* 輸出**不是**與官方 6.2 release 逐位元相同。我拿 npm 套件 `firacode@6.2.0` 的 TTF 比對過：glyph 數、字型版本、feature、cmap、等寬屬性都一致；差異是 outline 微幅不同（面積差 ≤0.17%）、77 個 glyph 名稱不同、3 個組合符號（U+0335、U+0336、`uni0326.case`）寬度由 1200 變 0、少了 DSIG。細節見 `INTERNAL_CHANGES.md`。
 * 為了讓 6.2 能被現代 fontmake 編譯，`FiraCode.glyphs` 改了 16 行（見 `INTERNAL_CHANGES.md`），代價是 16 個 `cvNN` feature 少了 UI 顯示名稱。
 * 只輸出靜態 TTF。Variable font、woff/woff2、OTF 都拿掉了。
 * 我是在 Linux 上驗證的（同樣的 lock、同樣的 Python 3.12、同樣的腳本）。macOS arm64 的 wheel 只做了「可解析、hash 正確、可下載」的驗證，沒有在真正的 Mac 上跑過。
