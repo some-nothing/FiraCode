@@ -1,0 +1,18 @@
+# Exact files pip downloads on macOS arm64 / CPython 3.12 for requirements.lock (15 wheels, 17.4 MB).
+# Give this list to whoever approves downloads at the proxy. Format: sha256sum.
+# Check:  (cd <dir with the wheels> && shasum -a 256 -c wheels-macos-arm64-cp312.sha256)
+c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309  attrs-26.1.0-py3-none-any.whl
+7d2537ec0c3763214bcfa2981a2a70995eb7bec2f76c9fb9eacac30545ba5808  booleanoperations-0.10.0-py3-none-any.whl
+7f325042ff5c32eaac08f72696ffb71c0d394b086244dca72acc98314e6bb5ca  cffsubr-0.4.0-py3-none-macosx_10_9_universal2.whl
+42113201c22369c3715558f6c6253b02cf3b4df7f38a60a23dfd6b2742fc6e00  compreffor-0.6.0-cp312-cp312-macosx_10_13_universal2.whl
+fcf9fffe9be146e7af8a9a52abbaf709a32f8cf3e228086b7d3e5b90c7eab054  fontmake-3.12.2-py3-none-any.whl
+6d2546e91490758788ff36c3617d3bef576cc7ee0ddf999e4a3099257e62a6a4  fontmath-0.11.0-py3-none-any.whl
+42d8b7c35023553e4adeaab89266fbcf47871675bea53111c93c030e733c3160  fonttools-4.69.1-cp312-cp312-macosx_10_13_universal2.whl
+46084f54db945321cf95ffcc3d7308ed637ad34ab08397fd8bddd9c5011bee8d  glyphslib-6.17.2-py3-none-any.whl
+55b9e8ce2531603df4e7e82b2b9a8a9bbd76280cc690e305833e639e0824d85e  lxml-6.2.1-cp312-cp312-macosx_10_13_universal2.whl
+5f151fc3c3d4f10ed18b789918bc2722aad5901c5185b645feb816fff168e744  openstep_plist-0.5.2-cp312-cp312-macosx_10_13_universal2.whl
+222ac96c8b8281b53d695b9c4fedc674f56d6d4320ad23f1bdbd168f4e316140  pyclipper-1.4.0-cp312-cp312-macosx_10_13_universal2.whl
+a7d621dcdebd5a6ca09f8068e8192e624514d503029dc6dd3d63837bf3891c2e  ttfautohint_py-0.6.1-py3-none-macosx_10_9_universal2.whl
+2797f4128f29e04e3881593be5da3b99b003748b7c5c3d5321c94f08fc82dd4e  ufo2ft-3.11.0-py3-none-any.whl
+6486ea31d3b6c9ba4b2d9829baabff83920dbec81e73c88af6880f63f9e4ef27  ufolib2-0.19.1-py3-none-any.whl
+08617b1e4497835b5d2696fc4fcdcdaf32beaddcfdf53636eed39d58a0ddbab5  unicodedata2-18.0.0-cp312-cp312-macosx_11_0_arm64.whl

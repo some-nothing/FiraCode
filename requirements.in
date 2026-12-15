@@ -1,0 +1,6 @@
+# Direct build dependencies. Everything else comes from requirements.lock.
+# Regenerate the lock (on a machine with PyPI access) with:
+#   uv pip compile requirements.in --generate-hashes --python-platform aarch64-apple-darwin \
+#       --python-version 3.12 --only-binary :all: --no-header -o requirements.lock
+fontmake==3.12.2
+ttfautohint-py==0.6.1

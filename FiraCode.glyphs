@@ -287,13 +287,13 @@ name = hwid;
 automatic = 1;
 code = "sub a by a.cv01;\012sub aacute by aacute.cv01;\012sub abreve by abreve.cv01;\012sub acircumflex by acircumflex.cv01;\012sub adieresis by adieresis.cv01;\012sub agrave by agrave.cv01;\012sub amacron by amacron.cv01;\012sub aogonek by aogonek.cv01;\012sub aring by aring.cv01;\012sub atilde by atilde.cv01;\012";
 name = cv01;
-notes = "Name: alternate lowercase a";
+notes = "alternate lowercase a";
 },
 {
 automatic = 1;
 code = "sub g by g.cv02;\012sub gbreve by gbreve.cv02;\012sub gcircumflex by gcircumflex.cv02;\012sub gcommaaccent by gcommaaccent.cv02;\012sub gdotaccent by gdotaccent.cv02;\012";
 name = cv02;
-notes = "Name: single storey lowercase g";
+notes = "single storey lowercase g";
 },
 {
 automatic = 1;
@@ -358,12 +358,12 @@ name = cv14;
 {
 code = "sub [asterisk asterisk.lc] by asterisk.cv15;\012sub [asteriskmath asteriskmath.lc] by asteriskmath.cv15;";
 name = cv15;
-notes = "Name: Top-aligned asterisk";
+notes = "Top-aligned asterisk";
 },
 {
 code = "sub [asterisk asterisk.lc asterisk.cv15 asteriskmath asteriskmath.lc asteriskmath.cv15]\012 by [asteriskmath asteriskmath.lc asteriskmath.cv15 asterisk asterisk.lc asterisk.cv15];\012\012sub [asterisk_asterisk.liga asterisk_asterisk_asterisk.liga asterisk_slash.liga slash_asterisk.liga less_asterisk.liga less_asterisk_greater.liga asterisk_greater.liga]\012 by [asterisk_asterisk.liga.cv16 asterisk_asterisk_asterisk.liga.cv16 asterisk_slash.liga.cv16 slash_asterisk.liga.cv16 less_asterisk.liga.cv16 less_asterisk_greater.liga.cv16 asterisk_greater.liga.cv16];";
 name = cv16;
-notes = "Name: Hexagonal asterisk";
+notes = "Hexagonal asterisk";
 },
 {
 automatic = 1;
@@ -378,58 +378,58 @@ name = cv18;
 {
 code = "sub less_equal.liga by less_equal.ss02;";
 name = cv19;
-notes = "Name: Less Than + Equal with horizontal bar";
+notes = "Less Than + Equal with horizontal bar";
 },
 {
 code = "lookup less_equal_cv20 {\012  sub less_equal_start.seq less_equal.liga' by equal_end.seq;\012  sub less.spacer' less_equal.liga by less_equal_start.seq;\012} less_equal_cv20;";
 name = cv20;
-notes = "Name: Less Than + Equal as an arrow";
+notes = "Less Than + Equal as an arrow";
 },
 {
 code = "lookup equal_less_cv21 {\012  ignore sub equal equal' less;\012  ignore sub equal' less [less greater equal];\012\012  sub equal.spacer less' by less_equal.liga;\012  sub equal' less by equal.spacer;\012} equal_less_cv21;";
 name = cv21;
-notes = "Name: =<";
+notes = "=<";
 },
 {
 code = "lookup equal_less_cv22 {\012  ignore sub equal equal' less;\012  ignore sub equal' less [less greater equal];\012\012  sub equal.spacer less' by less_equal.ss02;\012  sub equal' less by equal.spacer;\012} equal_less_cv22;";
 name = cv22;
-notes = "Name: =< with horizontal bar";
+notes = "=< with horizontal bar";
 },
 {
 code = "sub greater_equal.liga by greater_equal.ss02;";
 name = cv23;
-notes = "Name: >= with horizontal bar";
+notes = ">= with horizontal bar";
 },
 {
 code = "lookup slash_equal_as_not_equal {\012  sub slash.spacer equal_end.seq' by exclam_equal.liga;\012  sub slash_equal_start.seq' equal_end.seq by slash.spacer;\012} slash_equal_as_not_equal;";
 name = cv24;
-notes = "Name: /= as not equal";
+notes = "/= as not equal";
 },
 {
 code = "lookup period_hyphen {\012  ignore sub period period' hyphen;\012  ignore sub period' hyphen hyphen;\012  sub period.spacer hyphen' by period_hyphen.cv25;\012  sub period'       hyphen  by period.spacer;\012} period_hyphen;";
 name = cv25;
-notes = "Name: .- as ligature";
+notes = ".- as ligature";
 },
 {
 code = "lookup colon_hyphen {\012  ignore sub colon colon' hyphen;\012  ignore sub colon' hyphen hyphen;\012  sub colon.spacer hyphen' by colon_hyphen.cv26;\012  sub colon'       hyphen  by colon.spacer;\012} colon_hyphen;";
 name = cv26;
-notes = "Name: :- as ligature";
+notes = ":- as ligature";
 },
 {
 code = "lookup bracketleft_bracketright {\012  sub bracketleft.spacer bracketright' by bracketleft_bracketright.cv27;\012  sub bracketleft'       bracketright  by bracketleft.spacer;\012} bracketleft_bracketright;";
 name = cv27;
-notes = "Name: [] as ligature";
+notes = "[] as ligature";
 },
 {
 code = "sub braceleft period' by bullet;\012sub period' braceright by bullet;";
 name = cv28;
-notes = "Name: {. .} as ligature";
+notes = "{. .} as ligature";
 },
 {
 automatic = 1;
 code = "sub braceleft by braceleft.cv29;\012sub braceright by braceright.cv29;\012sub numbersign_braceleft.liga by numbersign_braceleft.liga.cv29;\012";
 name = cv29;
-notes = "Name: Hexagonal asterisk";
+notes = "Hexagonal asterisk";
 },
 {
 automatic = 1;
@@ -444,7 +444,7 @@ name = cv31;
 {
 code = "lookup period_equal {\012  ignore sub period period' equal;\012  ignore sub period' equal equal;\012  sub period.spacer equal' by period_equal.cv32;\012  sub period'       equal  by period.spacer;\012} period_equal;\012";
 name = cv32;
-notes = "Name: .= as ligature";
+notes = ".= as ligature";
 }
 );
 fontMaster = (

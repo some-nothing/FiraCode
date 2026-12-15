@@ -1,18 +1,10 @@
 *.zip
-FiraCode_liga.glyphs
-FiraCode_mess.glyphs
-target
-clojure/*.edn
-FiraCode\ (Autosaved).glyphs
-FiraCode_VF.glyphs
-.cpcache
+SHA256SUMS
+venv
 master_ufo
 instance_ufo
-venv
 .DS_Store
-*.numbers
 distr/ttf
-distr/otf
-distr/woff
-distr/woff2
-distr/variable_ttf
+security/dep-sources
+security/reports
+__pycache__

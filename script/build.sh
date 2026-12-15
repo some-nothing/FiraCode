@@ -1,8 +1,9 @@
 #!/bin/bash
+# Internal build: static TTF for macOS, nothing else.
+# Run script/bootstrap_macos.sh once first.
 set -o errexit -o nounset -o pipefail
-cd "`dirname $0`"
+cd "$(dirname "$0")/.."
+[ -d venv ] && source venv/bin/activate
 
-./build_ttf.sh
-./build_variable.sh
-./build_woff2.sh
-./build_woff.sh
+./script/build_ttf.sh "$@"
+python script/verify_fonts.py distr/ttf
