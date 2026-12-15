@@ -1,5 +1,3 @@
-#!/bin/bash
-set -o errexit -o nounset -o pipefail
-cd "`dirname $0`/.."
+#!/bin/zsh -euo pipefail
 
-clojure -M:dev -m fira-code.main
+clojure -M -m fira-code.main

@@ -1,41 +1,34 @@
 #!/bin/bash
 set -o errexit -o nounset -o pipefail
-cd "$(dirname "$0")/.."
+cd "`dirname $0`/.."
 [ -d venv ] && source venv/bin/activate
+mkdir -p distr/variable_ttf
+rm -rf distr/variable_ttf/*
 
-family_name=${FIRACODE_FAMILY_NAME:-"Fira Code"}
-glyphs_file=${FIRACODE_GLYPHS_FILE:-"FiraCode.glyphs"}
+FILE=FiraCode-VF.ttf
 
-dir="distr/variable_ttf/${family_name}"
-file="${dir}/FiraCode-VF.ttf"
+awk '/name = Retina;/ { print; print "exports = 0;"; next }1' FiraCode.glyphs > FiraCode_VF.glyphs
+fontmake -g FiraCode_VF.glyphs -o variable --output-dir distr/variable_ttf
+rm FiraCode_VF.glyphs
 
-echo "=============="
-echo
-echo "  [i] Creating variable font file!"
-echo
+pushd distr/variable_ttf
 
-mkdir -p "${dir}"
-rm -rf "${dir:?}/"*
-
-# make a temporary file here to avoid parallel runs from stepping on each other's toes
-vf_glyphs=$(mktemp)
-mv ${vf_glyphs} ${vf_glyphs}.glyphs
-vf_glyphs=${vf_glyphs}.glyphs
-
-awk '/name = Retina;/ { print; print "exports = 0;"; next }1' \
-	"${glyphs_file}" > "${vf_glyphs}"
-
-fontmake -g "${vf_glyphs}" -o variable --output-path "${file}"
-rm -f "${vf_glyphs}"
+# fix variable font metadata – very important
+gftools fix-vf-meta $FILE
+mv $FILE.fix $FILE
 
 # other fixes for metadata and hinting
-gftools fix-nonhinting "${file}" "${file}.fix"
-mv "${file}.fix" "${file}"
+gftools fix-nonhinting $FILE $FILE.fix
+mv $FILE.fix $FILE
 
-gftools fix-gasp --autofix "${file}"
-mv "${file}.fix" "${file}"
+gftools fix-gasp --autofix $FILE
+mv $FILE.fix $FILE
+
+gftools fix-dsig --autofix $FILE
 
 # cleanup of temp files
-rm -rf "${dir}/"*-gasp.ttf
+rm -rf *-gasp.ttf
 
 # TODO (late 2019?): use TTFautohint-VF for variable font (current support is minimal)
+
+popd

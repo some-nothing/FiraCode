@@ -12,6 +12,7 @@
    [fira-code.time :as time]
    [flatland.ordered.map :refer [ordered-map]]))
 
+
 (defn -main [& args]
   (let [path   (or (first args) "FiraCode.glyphs")
         font   (glyphs/load path)
@@ -28,5 +29,5 @@
                  (spacers/add-spacers ligas)
                  (not-space/regen-not-space)
                  (checks/widths))]
-    (glyphs/save! (or (second args) path) font')
+    (glyphs/save! path font')
     (println)))

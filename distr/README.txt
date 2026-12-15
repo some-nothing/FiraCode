@@ -26,7 +26,8 @@ OR
 
 Use http://brew.sh:
 
-    `brew install --cask font-fira-code`
+    `brew tap homebrew/cask-fonts`
+    `brew install font-fira-code`
 
 
 Ubuntu Zesty (17.04), Debian Stretch (9) or newer
@@ -154,11 +155,14 @@ Additionally, if a Color Scheme is selected:
 4. Select Fira Code as "Primary font" under Settings → Editor → Color Scheme → Color Scheme Font
 
 
-BBEdit
-------
+BBEdit, TextWrangler
+--------------------
 
-1. Install FiraCode as per the [macOS installation instructions](https://github.com/tonsky/FiraCode/wiki/Installing#macos)
-2. Open BBEdit preferences, Editor Defaults, assign Fira Code as the Default font
+Run in your terminal:
+
+    defaults write com.barebones.bbedit "EnableFontLigatures_Fira Code" -bool YES
+
+Source: https://www.barebones.com/support/bbedit/ExpertPreferences.html
 
 
 Brackets
@@ -472,7 +476,7 @@ In a workspace:
         font-family: 'Fira Code';
     }
 
-4. Click Apply or OK
+4. Click Aplly or OK
 5. Happy coding!
 
 
