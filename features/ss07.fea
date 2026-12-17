@@ -1,4 +1,4 @@
-### Regex matching operator
+# Name: Regex matching operator
 
 lookup equal_asciitilde {
   ignore sub equal equal' asciitilde;

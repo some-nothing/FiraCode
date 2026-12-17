@@ -1,0 +1,16 @@
+Fira Code internal build baseline
+=================================
+upstream repository : https://github.com/tonsky/FiraCode
+upstream tag        : 6.2
+upstream commit     : eee6db993696aba61ff4eef03698e2987d79910c
+upstream tag date   : 2021-12-06
+
+git history and tags are stripped in the internal pipeline, so this file and
+VERSION are the only record of which release this tree is derived from.
+
+Changes against the upstream tag are listed in INTERNAL_CHANGES.md.
+
+sha256 of FiraCode.glyphs
+  upstream 6.2 : dae9fed0e6735dd27cac0e9b6a5f3c9511a252fb863d6bdf1282750cbac4f569
+  this tree    : dfdec0c9d0f9017016807d247d9da20f4446030eaedfef7e09d9bb938ffa8d81
+                 (only difference: 16 cvNN feature notes lost their "Name: " prefix)

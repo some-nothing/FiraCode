@@ -1,4 +1,4 @@
-### Brace left/right period {. .} as ligature
+# Name: {. .} as ligature
 
 sub braceleft period' by bullet;
 sub period' braceright by bullet;

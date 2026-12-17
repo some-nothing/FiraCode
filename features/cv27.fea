@@ -1,4 +1,4 @@
-### Bracket left bracket right [] ligature
+# Name: [] as ligature
 
 lookup bracketleft_bracketright {
   sub bracketleft.spacer bracketright' by bracketleft_bracketright.cv27;

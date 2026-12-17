@@ -1,31 +1,29 @@
 #!/bin/bash
+# Usage: script/build_ttf.sh [Light Regular Retina Medium SemiBold Bold]
 set -o errexit -o nounset -o pipefail
 cd "$(dirname "$0")/.."
 [ -d venv ] && source venv/bin/activate
 
-family_name=${FIRACODE_FAMILY_NAME:-"Fira Code"}
-glyphs_file=${FIRACODE_GLYPHS_FILE:-"FiraCode.glyphs"}
+# Fixed timestamp (commit time of upstream tag 6.2) so that head.created/modified
+# are not "now" and two builds of the same inputs give identical files.
+export SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-1638823965}"
 
-dir="distr/ttf/${family_name}"
-
-mkdir -p "${dir}"
-rm -rf "${dir:?}/"*
+mkdir -p distr/ttf
+rm -rf distr/ttf/*
 
 args=( "$@" )
 default_weights=( "Light" "Regular" "Retina" "Medium" "SemiBold" "Bold" )
 weights=( "${args[@]:-"${default_weights[@]}"}" )
 
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp" master_ufo instance_ufo' EXIT
+
 for weight in "${weights[@]}"; do
-	file="${dir}/FiraCode-${weight}.ttf"
+  file="distr/ttf/FiraCode-${weight}.ttf"
 
-	echo "=============="
-	echo
-	echo "  [i] Creating ${file}"
-	echo
+  echo "Making ${file}"
+  fontmake -g FiraCode.glyphs -o ttf --output-path "${tmp}/FiraCode-${weight}.ttf" -i "Fira Code ${weight}"
 
-	fontmake -g "${glyphs_file}" -o ttf --output-path "${file}" -i ".* ${weight}"
-
-	echo "  [i] TTFautohint ${file}"
-	ttfautohint --no-info --ignore-restrictions "${file}" "${file}.hinted"
-	mv "${file}.hinted" "${file}"
+  echo "TTFautohint ${file}"
+  python -m ttfautohint --no-info --ignore-restrictions "${tmp}/FiraCode-${weight}.ttf" "${file}"
 done
