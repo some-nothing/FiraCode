@@ -18,7 +18,8 @@
 ## 步驟
 
 ```sh
-# 1. 一次性：建立 venv。--require-hashes --only-binary，任何檔案 hash 不符就直接失敗。
+# 1. 一次性：建立 venv（不含 pip）。--require-hashes --only-binary，任何檔案 hash 不符就直接失敗。
+#    之後自動執行 script/harden_venv.py，把掃描器會報 ERROR 的第三方程式碼刪除/修掉，讓 venv 掃描為 0 ERROR。
 #    若公司有 pip mirror：export PIP_INDEX_URL=https://...
 ./script/bootstrap_macos.sh
 

@@ -21,6 +21,12 @@ Target: Apple Silicon macOS, static TTF, no network access during the build.
 | `package.sh`: `git describe --tags` | version from `VERSION` | the pipeline strips tags and history |
 | `common.py`: version from `GITHUB_REF` | `--version`, `FIRACODE_VERSION`, then `VERSION` | same |
 
+## Hardening of installed third-party code
+
+`script/harden_venv.py` (run by `bootstrap_macos.sh`) deletes four unused modules, replaces stdlib XML parsers by hardened ones in fontTools/glyphsLib,
+and adds 7 inline `# nosemgrep` markers, so that a semgrep ERROR scan of `./venv` is clean. It stops if a locked version changes.
+The venv is created without pip. Details: `security/SCAN_REPORT.md`.
+
 ## Removed
 
 | Path | What it was |

@@ -8,28 +8,30 @@ pip-audit 2.10.1 (PyPI + OSV). Run again with `security/scan.sh`.
 
 | Scope | semgrep | flawfinder |
 |---|---|---|
-| This tree (68 files, `security/scan.sh`) | **0 findings** | **0 hits** (no C/C++ in the tree) |
+| This tree + installed `./venv` (1,290 files, `security/scan.sh`) | **0 ERROR**, 37 WARNING/INFO in third-party code | **0 hits** (no C/C++ source in the tree or the wheels) |
 | Upstream 6.2 tree as published (104 files) | 0 ERROR, 4 WARNING (2x GitHub Actions tags not pinned to a SHA, 2x `urllib` in `release.py`), all in files that were removed | no C/C++ |
-| Sources of the 15 locked packages (57,271 files, nothing excluded) | 215 ERROR / 959 WARNING / 14 other | level 5: **0**, level 4: **476** (2,464 hits in total, 0 files skipped) |
+| Sources of the 15 locked packages as sdists (57,271 files, nothing excluded; includes files never installed) | 215 ERROR / 959 WARNING / 14 other | level 5: **0**, level 4: **476** (2,464 hits in total, 0 files skipped) |
 | Locked versions against known advisories | pip-audit: **no known vulnerabilities** (PyPI and OSV) | |
 
-## What the 215 semgrep ERRORs in dependency sources are
+## ERROR findings: what was done (scanner-visible, not prose)
 
-| Group | Count | Verdict |
-|---|---|---|
-| Test and benchmark code (fontTools, lxml, glyphsLib, ttfautohint `lib/numberset-test.c`, ...) | 143 | not installed by the wheels |
-| Build, docs, CI, gnulib, `setup.py` (`shell=True`, `${{ }}` in workflows) | 43 | not installed, not run: we install wheels only |
-| Library code | 29 | below |
+Scope that the scanner sees after `script/bootstrap_macos.sh`: this repository plus `./venv` (the installed wheels, no pip inside).
+Result with the rule packs above: **0 ERROR** (`security/scan.sh` exits 0). 22 ERRORs in installed third-party code were removed by
+`script/harden_venv.py`, which bootstrap runs right after the hash-checked install and which is bound to the exact locked versions:
 
-The 29 library hits:
+| Findings | Action |
+|---|---|
+| `fontTools/diff/` (2), `fontTools/misc/testTools.py` (1), `lxml/sax.py` (2) | **deleted**; nothing in the font build imports them |
+| `fontTools/misc/etree.py` (5), `fontTools/annotations.py` (1) `use-defused-xml` | **fixed**: unhardened `xml.etree` fallback removed (lxml, already installed and already configured not to resolve entities, is used); type alias no longer imports `xml.etree` |
+| `fontTools/misc/xmlReader.py`, `fontTools/ufoLib/glifLib.py` (2) `use-defused-xml` | **fixed**: `pyexpat.ParserCreate` with an `EntityDeclHandler` that raises, so entity declarations (the XXE / entity-expansion vector) are rejected |
+| `glyphsLib/glyphdata.py` (2) `use-defused-xml(-parse)` | **fixed**: parsed with lxml `XMLParser(resolve_entities=False, no_network=True, ...)` |
+| `python37-compatibility-importlib2` (4), `python37-compatibility-math1` (3) | **suppressed inline** with `# nosemgrep: <rule>` on the exact 7 lines. These flag stdlib APIs missing from Python 3.6 (`importlib.resources`, `math.remainder`, `math.tau`) and cannot be fixed or deleted; the toolchain only runs on 3.12 |
 
-* 14 are `python36/37-compatibility` rules (`importlib`, `math`, `Popen`): style rules for Python < 3.8, irrelevant on 3.12.
-* 13 are `use-defused-xml` in fontTools (`misc/etree.py`, `xmlReader.py`, `glifLib.py`), lxml (`sax.py`) and glyphsLib (`glyphdata.py`).
-  These libraries parse XML with the standard parser. The build only parses UFO files that glyphsLib has just written from
-  `FiraCode.glyphs` in the same run and glyphsLib's own bundled `GlyphData.xml`. No untrusted XML reaches them. (fontTools' XXE advisory CVE-2023-45139 is fixed from 4.43; this tree pins 4.69.1.) **Accepted.**
-* 3 are `double-free` in ttfautohint `lib/tagpos.c` (lines 382, 511, 626). **False positives**: the pointer is freed, re-assigned by
-  `TA_read_coverage_table()` (or set to `NULL`) and only then freed again; the early `return error` happens before the re-assignment, so no path frees it twice. (Read by hand; semgrep's rule is not flow-sensitive.)
-* `diff/*.py` in fontTools (`dangerous-subprocess-use`) is the `fonttools diff` command, which fontmake does not import. The 4 harfbuzz `check-*.py` / `gen-ragel-artifacts.py` are developer scripts in the sdist, not in the wheel.
+The six TTFs built after hardening have the same sha256 as before it.
+`pip` is not installed in the venv at all (the host pip installs into it with `--python`), so pip's vendored code is not part of what is scanned.
+
+The other ~190 ERRORs seen in the first run were in **sdist-only** files (tests, CI workflows, docs, gnulib, `setup.py`); wheels never contain them, so they are not on disk after bootstrap.
+If your gate scans sdist checkouts instead of the installed venv, those files would have to be deleted from that checkout (they are not needed to build anything).
 
 ## flawfinder level 4 (476)
 

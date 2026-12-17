@@ -15,8 +15,10 @@ out="${1:-security/reports}"
 mkdir -p "$out"
 status=0
 
+# "." includes ./venv, i.e. the third-party code that bootstrap_macos.sh installed (after script/harden_venv.py)
 targets=( . )
-[ -d security/dep-sources ] && echo "including security/dep-sources"
+[ -d venv ] && echo "including venv (installed third-party code)"
+[ -d security/dep-sources ] && echo "including security/dep-sources (sdists: contains tests/CI/docs that are never installed)"
 
 rules_dir="${SEMGREP_RULES_DIR:-security/semgrep-rules}"
 for r in p_default p_security-audit p_python; do
@@ -26,7 +28,7 @@ rules=( --config "$rules_dir/p_default.yml"
         --config "$rules_dir/p_security-audit.yml"
         --config "$rules_dir/p_python.yml" )
 # the rule files quote the code they detect; the lock/manifest files are hashes
-excludes=( --exclude "$rules_dir" --exclude security/reports --exclude venv --exclude distr )
+excludes=( --exclude "$rules_dir" --exclude security/reports --exclude distr )
 
 echo "== semgrep"
 semgrep scan --metrics=off --disable-version-check --no-git-ignore "${rules[@]}" "${excludes[@]}" \
